@@ -1,0 +1,14 @@
+                LLM call
+                  │
+          ┌───────┼────────┐
+          ▼       ▼        ▼
+         LOW    MEDIUM    HIGH
+          │       │        │
+          ▼       ▼        ▼
+       Low      Medium     High
+     Specialist Specialist Specialist
+     (LLM call)  (LLM call)    (LLM call)
+          │       │        │
+          └───────┼────────┘
+                  ▼
+               

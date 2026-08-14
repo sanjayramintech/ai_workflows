@@ -1,0 +1,66 @@
+                         ┌──────────────────────────┐
+                         │       ML Risk Output     │
+                         │                          │
+                         │ risk_score               │
+                         │ risk_band                │
+                         │ anomaly_flags            │
+                         │ top_features             │
+                         └────────────┬─────────────┘
+                                      │
+                                      ▼
+                         ┌──────────────────────────┐
+                         │     ORCHESTRATOR (LLM)   │
+                         │                          │
+                         │ "Which workers are       │
+                         │  relevant for this case?"│
+                         └────────────┬─────────────┘
+                                      │
+                    ┌─────────────────┼─────────────────┐
+                    │                 │                 │
+              SELECTS 1+ WORKERS BASED ON ANOMALIES
+                    │                 │                 │
+        ┌───────────▼───────┐ ┌──────▼────────────┐
+        │ geo_velocity      │ │ merchant_risk     │
+        │ worker            │ │ worker            │
+        │                   │ │                   │
+        │                   │ │                   │
+        │                   │ │                   │
+        └───────────┬───────┘ └──────┬────────────┘
+                    │                 │
+                    │                 │
+        ┌───────────▼───────┐ ┌──────▼────────────┐
+        │ device_session    │ │ amount_pattern    │
+        │ worker            │ │ worker            │
+        │                   │ │                   │
+        │                   │ │                   │
+        │                   │ │                   │
+        └───────────┬───────┘ └──────┬────────────┘
+                    │                 │
+                    └────────┬────────┘
+                             │
+                    Workers run CONCURRENTLY
+                             │
+                             ▼
+                 ┌──────────────────────────┐
+                 │    Worker Findings       │
+                 │                          │
+                 │ Geo: HIGH                │
+                 │ Merchant: LOW            │
+                 │ Device: HIGH              │
+                 │ Amount: MEDIUM            │
+                 └────────────┬─────────────┘
+                              │
+                              ▼
+                 ┌──────────────────────────┐
+                 │    AGGREGATOR (LLM)      │
+                 │                          │
+                 │ Combines all findings    │
+                 │ + ML risk score          │
+                 └────────────┬─────────────┘
+                              │
+                              ▼
+                 ┌──────────────────────────┐
+                 │   FINAL DECISION         │
+                 │                          │
+                 │   BLOCK / REVIEW / ALLOW │
+                 └──────────────────────────┘

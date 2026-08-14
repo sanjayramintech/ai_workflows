@@ -1,0 +1,30 @@
+Kaggle dataset
+      ↓
+Separate X and y
+      ↓
+Train/test split
+      ↓
+Scale data
+      ↓
+Configure XGBoost
+      ↓
+model.fit()              ← ACTUAL LEARNING
+      ↓
+predict_proba()
+      ↓
+Evaluate
+      ↓
+SAVE
+      ↓
+┌─────────────────────────────┐
+│ fraud_xgb_model.json        │
+│ scaler.joblib               │
+│ feature_columns.json        │
+│ demo_cases.json             │
+└─────────────────────────────┘
+      ↓
+Later: FraudScorer
+      ↓
+Load these files
+      ↓
+Score new transaction

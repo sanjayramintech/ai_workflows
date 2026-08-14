@@ -1,0 +1,51 @@
+
+                            |
+                            v
+        ┌──────────────────────────────────────────┐
+        │  STEP 1: ML STAGE (runs once, cached)    │
+        │  ml/train_model.py                       │
+        │                                          │
+        │  data/creditcard.csv                     │
+        │        │                                 │
+        │        v                                 │
+        │  Train XGBoost fraud classifier          │
+        │        │                                 │
+        │        v                                 │
+        │  Save model + pick 3 real demo rows      │
+        │  -> ml/artifacts/*.json, *.pkl           │
+        └───────────────────┬──────────────────────┘
+                            │
+                            v
+        ┌──────────────────────────────────────────┐
+        │  STEP 2: SCORE 3 DEMO TRANSACTIONS       │
+        │  ml/model.py                             │
+        │                                          │
+        │  transaction -> risk_score, risk_band,   │
+        │  anomaly_flags                           │
+        │  (this ML output is the SAME starting    │
+        │   point fed into all 3 workflows below)  │
+        └───────────────────┬──────────────────────┘
+                            │
+              ┌─────────────┼─────────────┐
+              v             v             v
+       ┌───────────┐ ┌───────────┐ ┌──────────────────┐
+       │  Prompt   │ │  Routing  │ │ Orchestrator-    │
+       │  Chaining │ │           │ │ Worker           │
+       │  (3 calls)│ │ (2 calls) │ │ (dynamic workers)│
+       └─────┬─────┘ └─────┬─────┘ └────────┬─────────┘
+             │             │                │
+             └─────────────┼────────────────┘
+                            v
+              (repeat for all 3 demo transactions
+               = 9 total workflow runs)
+                            │
+                            v
+        ┌──────────────────────────────────────────┐
+        │  STEP 3: COMPARISON REPORT               │
+        │  report/generate_report.py               │
+        │                                          │
+        │  -> terminal output (live, as it runs)   │
+        │  -> output/comparison_report.md          │
+        │     (cost / latency / reliability table  │
+        │      + trade-off write-up)               │
+        └──────────────────────────────────────────┘

@@ -1,0 +1,26 @@
+            ┌────────────────────┐
+            │  ROUTING WORKFLOW  │
+            └─────────┬──────────┘
+                      │
+                 LLM CALL #1
+                      │
+                      ▼
+             Confirm risk band
+             LOW / MEDIUM / HIGH
+                      │
+                      ▼
+             ┌────────┼─────────┐
+             │        │         │
+            LOW    MEDIUM      HIGH
+             │        │         │
+             ▼        ▼         ▼
+        Low spec.t
+                   Medium sp.t
+                                High specialist
+             │        │         │
+             └────────┼─────────┘
+                      │
+                 LLM CALL #2
+                      │
+                      ▼
+             BLOCK / REVIEW / ALLOW
